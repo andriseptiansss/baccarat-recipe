@@ -1,37 +1,38 @@
 #!/usr/bin/env python3
 """Baccarat Rouge 540: Write the Home Recipe.
 
-Writes one short do-it-yourself recipe recreating the Baccarat Rouge
-540 scent at home from its public notes to
+Writes a short home-inspired DIY perfume recipe to
 <MAKEFUN_OUTPUT_DIR>/entry.txt (default /output).
 
-Original inspired-by blend, written in my own words: saffron and
-jasmine on top, amberwood and ambroxan in the heart, fir balsam,
-cedar, sugar-cane sweetness and a touch of oakmoss in the base.
-42 drops of concentrate (~2.1 ml at ~20 drops per ml) diluted to
-10 ml is a 20% eau de parfum; 4 weeks of maceration lets the blend
-settle before wearing.
+This is an original blend built from the scent's public notes,
+not the commercial formula. 40 drops of concentrate is about
+2 ml at roughly 20 drops per ml, topped to 10 ml for a roughly
+20% eau de parfum. Oakmoss stays at 1 drop of a 10% dilution,
+about 0.05% in the finished bottle.
 """
 
 import os
 from pathlib import Path
 
 TEXT = (
-    "Inspired-by Baccarat Rouge 540, 10 ml eau de parfum (20% "
-    "concentrate). Blend in a 10 ml amber bottle: saffron absolute 10% "
-    "dilution 4 drops, jasmine absolute 6 drops, ambroxan 10% dilution "
-    "10 drops, amberwood 10 drops, fir balsam absolute 3 drops, Virginia "
-    "cedarwood 4 drops, oakmoss absolute 10% dilution 2 drops, ethyl "
-    "maltol 10% dilution 3 drops. Top up to 10 ml with perfumer's "
-    "alcohol, cap, and shake. Macerate 4 weeks in a cool dark cupboard, "
-    "shaking gently once a week. Skin-test one drop on the inner arm and "
-    "wait 24 hours. Wear 1-2 sprays on pulse points or clothes. Store "
-    "cool and dark; use within 12 months. Safety: never apply the "
-    "undiluted blend, keep oakmoss at this low dose, keep away from eyes "
-    "and children, stop if skin reddens."
+    "home version inspired by Baccarat Rouge 540, not the actual "
+    "formula. makes 10 ml, about 20% strength. get small bottles "
+    "from a perfume-supply shop, 10% dilutions where it says 10%. "
+    "in a 10 ml amber spray bottle add, in this order: ethyl maltol "
+    "10% 3 drops, ambroxan 10% 10 drops, amberwood 10 drops, "
+    "oakmoss absolute 10% 1 drop, Virginia cedarwood 4 drops, fir "
+    "balsam absolute 3 drops, jasmine absolute 5 drops, saffron "
+    "absolute 10% 4 drops. that's 40 drops, about 2 ml. top up to "
+    "10 ml with perfumer's alcohol (96% ethanol), about 8 ml, cap it, shake "
+    "30 seconds. leave it 4 weeks in a dark cupboard, shake once "
+    "a week. patch test 1 spray on your inner arm, wait 24 hours. "
+    "wear 1-2 sprays max, it gets loud fast. keep it cool, dark, "
+    "away from flames and kids, use within 12 months. never wear "
+    "it undiluted or on broken skin, keep it out of your eyes, "
+    "stop if it itches or goes red."
 )
 
-# The gate scores 1 to 1000 characters of UTF-8 text.
+# Gate: /output/entry.txt must be UTF-8 text of 1 to 1000 characters.
 MIN_TEXT_LENGTH = 1
 MAX_TEXT_LENGTH = 1000
 
@@ -43,8 +44,8 @@ def validate_text(text: str) -> str:
             f"entry text must be {MIN_TEXT_LENGTH}-{MAX_TEXT_LENGTH} "
             f"characters, got {len(text)}"
         )
-    if text != text.strip():
-        raise ValueError("entry must have no surrounding space")
+    if not text.strip():
+        raise ValueError("entry must not be only white space")
     return text
 
 
